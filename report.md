@@ -38,7 +38,7 @@
 - Zhihu: 9
 - iQIYI: 62
 - Domestic: 111741
-- GlobalSites: 7424
+- GlobalSites: 7427
 - NetworkTest: 17
 
 ## 跨分类重复 / Cross-Category Conflicts
@@ -143,7 +143,7 @@
 - Game: 32 domain rules, 0 classical-only rules omitted, 432 bytes
 - Gemini: 56 domain rules, 3 classical-only rules omitted, 640 bytes
 - GitHub: 37 domain rules, 1 classical-only rules omitted, 514 bytes
-- GlobalSites: 7297 domain rules, 127 classical-only rules omitted, 55013 bytes
+- GlobalSites: 7300 domain rules, 127 classical-only rules omitted, 54944 bytes
 - Google: 698 domain rules, 13 classical-only rules omitted, 6196 bytes
 - Instagram: 3 domain rules, 1 classical-only rules omitted, 81 bytes
 - JD: 249 domain rules, 0 classical-only rules omitted, 2144 bytes

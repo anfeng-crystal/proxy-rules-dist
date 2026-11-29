@@ -1322,8 +1322,8 @@
       "name": "GlobalSites",
       "policy": "境外网站",
       "description": "Long-tail overseas websites and services not covered by standalone brand buckets.",
-      "rules": 7424,
-      "source_count": 7399,
+      "rules": 7427,
+      "source_count": 7402,
       "manual_count": 25,
       "includes": [
         {
@@ -1385,9 +1385,9 @@
       "license": "unknown",
       "local_fallback": "global.svg",
       "mihomo_mrs_url": "https://anfeng-crystal.github.io/proxy-rules-dist/mihomo-mrs/GlobalSites/GlobalSites.mrs",
-      "mihomo_mrs_rules": 7297,
+      "mihomo_mrs_rules": 7300,
       "mihomo_mrs_omitted": 127,
-      "mihomo_mrs_bytes": 55013
+      "mihomo_mrs_bytes": 54944
     },
     {
       "name": "Ads",
@@ -1774,7 +1774,7 @@
       },
       {
         "name": "GlobalSites",
-        "rules": 7424
+        "rules": 7427
       },
       {
         "name": "Ads",
@@ -2011,10 +2011,10 @@
         "bytes": 514
       },
       "GlobalSites": {
-        "rules": 7297,
+        "rules": 7300,
         "omitted": 127,
         "path": "mihomo-mrs/GlobalSites/GlobalSites.mrs",
-        "bytes": 55013
+        "bytes": 54944
       },
       "Ads": {
         "rules": 290273,

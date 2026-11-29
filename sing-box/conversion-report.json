@@ -1733,29 +1733,29 @@
       "dns_url": "https://anfeng-crystal.github.io/proxy-rules-dist/sing-box/GitHub/GitHub.dns.json"
     },
     "GlobalSites": {
-      "input_rules": 7424,
+      "input_rules": 7427,
       "input_types": {
         "domain": 20,
         "domain_keyword": 30,
-        "domain_suffix": 7277,
+        "domain_suffix": 7280,
         "ip_cidr": 91,
         "ip_cidr6": 4,
         "user_agent": 2
       },
-      "emitted_input_rules": 7422,
+      "emitted_input_rules": 7425,
       "emitted_input_types": {
         "domain": 20,
         "domain_keyword": 30,
-        "domain_suffix": 7277,
+        "domain_suffix": 7280,
         "ip_cidr": 91,
         "ip_cidr6": 4
       },
-      "route_rules": 7422,
-      "dns_rules": 7327,
+      "route_rules": 7425,
+      "dns_rules": 7330,
       "headless_route_rules": 2,
       "headless_dns_rules": 1,
       "source_labels": {
-        "acl4ssr-global-clash": 7137,
+        "acl4ssr-global-clash": 7140,
         "blackmatrix7-amazon-quanx": 204,
         "blackmatrix7-discord-quanx": 29,
         "blackmatrix7-reddit-quanx": 8,
@@ -2346,9 +2346,9 @@
       "dns_url": "https://anfeng-crystal.github.io/proxy-rules-dist/sing-box/GlobalMedia/GlobalMedia.dns.json"
     }
   },
-  "input_rules": 427064,
-  "route_rules": 426908,
-  "dns_rules": 423895,
+  "input_rules": 427067,
+  "route_rules": 426911,
+  "dns_rules": 423898,
   "omitted_count": 155,
   "moved_count": 1,
   "normalized_cidr_count": 4,
