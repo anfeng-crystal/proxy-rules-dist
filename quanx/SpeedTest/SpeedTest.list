@@ -28,6 +28,7 @@ HOST,altoonaspeedtest.crowsnestbb.net,SpeedTest
 HOST,alzenspeedtest.duckdns.org,SpeedTest
 HOST,ams-eq6-tptest1.31173.se,SpeedTest
 HOST,ams-speedtest.isp.htb.systems,SpeedTest
+HOST,ams.speedtest.flavius.cloud,SpeedTest
 HOST,ams.speedtest.rustbanned.net,SpeedTest
 HOST,amsspeed.sharktech.net,SpeedTest
 HOST,amsterdam.getstreamhosting.com,SpeedTest
@@ -608,6 +609,7 @@ HOST,purtel39.purtel.com,SpeedTest
 HOST,purtel70.purtel.com,SpeedTest
 HOST,puteaux3.d2m.c2d.liveservices.fr,SpeedTest
 HOST,qld-speedtest.spirit.com.au,SpeedTest
+HOST,qoeookla-albq-01.sys.comcast.net,SpeedTest
 HOST,qoeookla-mimi-01.sys.comcast.net,SpeedTest
 HOST,qoeookla-ncst-01.sys.comcast.net,SpeedTest
 HOST,qoeookla-rmnd-01.sys.comcast.net,SpeedTest
@@ -1897,6 +1899,7 @@ HOST,speedtest.leer.jonasdevries.de,SpeedTest
 HOST,speedtest.lekloud.net,SpeedTest
 HOST,speedtest.lhr1.uk.as61049.net,SpeedTest
 HOST,speedtest.lightsource1.com,SpeedTest
+HOST,speedtest.lilypawdigital.net,SpeedTest
 HOST,speedtest.limericknetworks.com,SpeedTest
 HOST,speedtest.link.bm,SpeedTest
 HOST,speedtest.linkamos.com.br,SpeedTest
