@@ -143,6 +143,7 @@ HOST,dthn-speedtest-02.brightspeed.com,SpeedTest
 HOST,dtmd-tc.wsqm.telekom-dienste.de,SpeedTest
 HOST,duliajan-speedtest.arrowebonline.com,SpeedTest
 HOST,duncan1.cabospeed.com,SpeedTest
+HOST,dus-rtr1.guwin.us,SpeedTest
 HOST,dus.wsqm.telekom-dienste.de,SpeedTest
 HOST,east-speedtest.frontiernetworks.ca,SpeedTest
 HOST,edgemark-chi.cust.edgemark.io,SpeedTest
@@ -221,6 +222,7 @@ HOST,hs13.aratwifi.com.tr,SpeedTest
 HOST,hs14.aratwifi.com.tr,SpeedTest
 HOST,hv1.juce.ca,SpeedTest
 HOST,iad-eqx10-ookla-1.99.network,SpeedTest
+HOST,iad-rtr1.guwin.us,SpeedTest
 HOST,ihgtelecom.brsserver.com.br,SpeedTest
 HOST,imrteixeira.brsserver.com.br,SpeedTest
 HOST,ind-nperf.verizon.net,SpeedTest
@@ -236,6 +238,7 @@ HOST,iskendurum.veganet.com.tr,SpeedTest
 HOST,istanbul.sth.tr,SpeedTest
 HOST,itanetwork.brsserver.com.br,SpeedTest
 HOST,ivry.testdebit.info,SpeedTest
+HOST,ixr01.ams.guwin.us,SpeedTest
 HOST,izm1speedtest.turktelekom.com.tr,SpeedTest
 HOST,izmit-speed.tbtnet.com.tr,SpeedTest
 HOST,jldrooklaspeed1.jioconnect.com,SpeedTest
@@ -324,6 +327,7 @@ HOST,lnk11-speedtest01.as15108.com,SpeedTest
 HOST,lnx01.smtns.net,SpeedTest
 HOST,lon-hex-speedtest.cloudconnx.net,SpeedTest
 HOST,lon-ix1-tptest1.31173.se,SpeedTest
+HOST,lon-rtr1.guwin.us,SpeedTest
 HOST,lon.as214402.net,SpeedTest
 HOST,los-angeles-speedtest.reliablesite.net,SpeedTest
 HOST,lsanca-speedtest-ookla-02.st.charter.com,SpeedTest
@@ -1571,6 +1575,7 @@ HOST,speedtest.dacomfibra.com,SpeedTest
 HOST,speedtest.dakshbroadband.com,SpeedTest
 HOST,speedtest.dal.hivelocity.net,SpeedTest
 HOST,speedtest.dal1.nitelusa.net,SpeedTest
+HOST,speedtest.dallas.xiber.net,SpeedTest
 HOST,speedtest.dashcloudly.com,SpeedTest
 HOST,speedtest.datafex.com.tr,SpeedTest
 HOST,speedtest.dataspindle.com,SpeedTest
@@ -2067,6 +2072,7 @@ HOST,speedtest.nocix.net,SpeedTest
 HOST,speedtest.northernaccess.de,SpeedTest
 HOST,speedtest.norwoodlight.com,SpeedTest
 HOST,speedtest.novateldigital.com,SpeedTest
+HOST,speedtest.novatelekom.com.tr,SpeedTest
 HOST,speedtest.nrbn.ca,SpeedTest
 HOST,speedtest.nrflvaaa.metronetinc.com,SpeedTest
 HOST,speedtest.nsxt.eu,SpeedTest
@@ -3382,6 +3388,7 @@ HOST,w2speed.jprdigital.in,SpeedTest
 HOST,wa01svp-speed11.svc.tds.net,SpeedTest
 HOST,warp.cronon.net,SpeedTest
 HOST,warsaw.netia.pl,SpeedTest
+HOST,waw-rtr1.guwin.us,SpeedTest
 HOST,wd-speedtest.homeplus.net.tw,SpeedTest
 HOST,web01.onthepixel.net,SpeedTest
 HOST,wellington-speedtest.connectwithusa.com,SpeedTest
