@@ -2,7 +2,7 @@
 
 ## 规则数量 / Counts
 
-- AI: 186
+- AI: 191
 - Ads: 291041
 - Alibaba: 1320
 - Apple: 1875
@@ -129,7 +129,7 @@
 
 ## Mihomo MRS / Mihomo MRS
 
-- AI: 180 domain rules, 6 classical-only rules omitted, 1798 bytes
+- AI: 185 domain rules, 6 classical-only rules omitted, 1831 bytes
 - Ads: 290273 domain rules, 768 classical-only rules omitted, 2564123 bytes
 - Alibaba: 1266 domain rules, 54 classical-only rules omitted, 7649 bytes
 - Apple: 1832 domain rules, 43 classical-only rules omitted, 18099 bytes
