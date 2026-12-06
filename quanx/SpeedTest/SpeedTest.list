@@ -73,6 +73,7 @@ HOST,bursaspeedtest.pendns.net,SpeedTest
 HOST,bytp-speedtest-1.123.net,SpeedTest
 HOST,ca00svp-speed11.svc.tds.net,SpeedTest
 HOST,cbpuspeed.aspensmart.net,SpeedTest
+HOST,cellular-st.pttnz.com,SpeedTest
 HOST,cesu-hz.zjtelecom.com.cn,SpeedTest
 HOST,cesu-nb.zjtelecom.com.cn,SpeedTest
 HOST,ch1.chtm.hinet.net,SpeedTest
@@ -183,6 +184,7 @@ HOST,ga-speedtest.liveoakfiber.com,SpeedTest
 HOST,gay1speedtest.turktelekom.com.tr,SpeedTest
 HOST,gd-speedtest.homeplus.net.tw,SpeedTest
 HOST,gh-speedtest.homeplus.net.tw,SpeedTest
+HOST,gigagpon.giganet.com.tr,SpeedTest
 HOST,gigenet.tstt.net.tt,SpeedTest
 HOST,gisho.work,SpeedTest
 HOST,glconnect.brsserver.com.br,SpeedTest
@@ -420,6 +422,7 @@ HOST,ny00svp-speed11.svc.tds.net,SpeedTest
 HOST,ny1.ocean.host,SpeedTest
 HOST,ny2-speedtest.tier.net,SpeedTest
 HOST,ny3-speedtest.tier.net,SpeedTest
+HOST,nyc.speedtest.flavius.cloud,SpeedTest
 HOST,nyc01.screenshot.download,SpeedTest
 HOST,nyc1-speedtest.webnx.com,SpeedTest
 HOST,nycmetro-speedtest.reliablesite.net,SpeedTest
