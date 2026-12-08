@@ -343,6 +343,7 @@ HOST,m1speedtest1.m1net.com.sg,SpeedTest
 HOST,madvpdspeedtesta.voiped.com,SpeedTest
 HOST,mars-speedtest.guzel.net.tr,SpeedTest
 HOST,marseille3.d2m.c2d.liveservices.fr,SpeedTest
+HOST,mci-rtr1.guwin.us,SpeedTest
 HOST,mct-speed.twmbroadband.com,SpeedTest
 HOST,medidor.nortelecom.com.br,SpeedTest
 HOST,melndm1speed1.wireline.com.au,SpeedTest
@@ -547,6 +548,7 @@ HOST,ookla.pvu.as6453.net,SpeedTest
 HOST,ookla.pye.as6453.net,SpeedTest
 HOST,ookla.radishnetworks.net,SpeedTest
 HOST,ookla.rbn.gr,SpeedTest
+HOST,ookla.services.proxad.net,SpeedTest
 HOST,ookla.sh.com.tr,SpeedTest
 HOST,ookla.siditelecom-isp.com.br,SpeedTest
 HOST,ookla.slewes.ch,SpeedTest
@@ -2999,6 +3001,7 @@ HOST,st01.mynet.it,SpeedTest
 HOST,st02.fynncloud.net,SpeedTest
 HOST,st02.mtnsat.net,SpeedTest
 HOST,st02.mynet.it,SpeedTest
+HOST,st02.speedtest.techminds.ca,SpeedTest
 HOST,st04.mtnsat.net,SpeedTest
 HOST,st04.mynet.it,SpeedTest
 HOST,st06.mynet.it,SpeedTest
