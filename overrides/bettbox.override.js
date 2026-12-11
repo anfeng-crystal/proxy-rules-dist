@@ -51,14 +51,20 @@ function main(config, profileName) {
 
   const TEST_URL = resolveTestUrl(ORIGINAL_PROXY_GROUPS);
 
-  const COMMON_EXCLUDE =
-    "(?i)(到期|剩余|流量|套餐|官网|网址|订阅|群组|客服|工单|更新|刷新|traffic|expire|expired|reset|remain|used|total|test|测试|试用|trial|direct|reject|广告|ads|^\\s*\\d+(\\.\\d+)?\\s*[kmgtpe](i?b)?\\s*(\\||/)\\s*\\d+(\\.\\d+)?\\s*[kmgtpe](i?b)?\\s*$)";
+  // Bettbox bundle merge adds "[ prefix ] - " after running the member script.
+  // Consume exactly one prefix; don't retry matching against it on backtracking.
+  const BUNDLE_PREFIX = "\\[ (?:(?! \\] - )[^\\r\\n])+ \\] - ";
+  const BUNDLE_PREFIX_RE = new RegExp("^" + BUNDLE_PREFIX);
+  const NODE_LABEL_START = "^(?:" + BUNDLE_PREFIX + "|(?!" + BUNDLE_PREFIX + "))";
+  const COMMON_EXCLUDE = "(?i)" + NODE_LABEL_START +
+    "(?:[\\s\\S]*(?:到期|剩余|流量|套餐|官网|网址|订阅|群组|客服|工单|更新|刷新|traffic|expire|expired|reset|remain|used|total|test|测试|试用|trial|direct|reject|广告|ads)|\\s*\\d+(\\.\\d+)?\\s*[kmgtpe](i?b)?\\s*(\\||/)\\s*\\d+(\\.\\d+)?\\s*[kmgtpe](i?b)?\\s*$)";
 
   // Naming convention for future inline landing/self-hosted nodes.
   // When the visual "链式代理" switch is enabled, inline nodes whose names match this
   // expression get dialer-proxy=🔗 链式中转 unless they already define dialer-proxy.
   const CHAIN_LANDING_NAME_RE = /(落地|landing|exit|自建)/i;
-  const CHAIN_LANDING_MIHOMO_FILTER = "(?i)(落地|landing|exit|自建)";
+  const CHAIN_LANDING_MIHOMO_FILTER = NODE_LABEL_START + "[\\s\\S]*" + CHAIN_LANDING_NAME_RE.source;
+  const isLandingNode = name => CHAIN_LANDING_NAME_RE.test(name.replace(BUNDLE_PREFIX_RE, ""));
   const CHAIN_GROUP = "🔗 链式中转";
   const CHAIN_UPSTREAM_AUTO = "🔗 上游自动";
   // Mark only dialers added by this script. Subscription-origin dialers
@@ -70,12 +76,18 @@ function main(config, profileName) {
     "DOMAIN,logincdn.msauth.net,🚀 节点选择",
   ];
 
+  function regionFilter(words, codes) {
+    // The merge delimiter is also a boundary for a region code at label start.
+    return "(?i)" + NODE_LABEL_START + "(?!.*" + CHAIN_LANDING_NAME_RE.source +
+      ").*(?:" + words + "|(?:^|(?<= \\] - )|[^a-z])(?:" + codes + ")(?:$|[^a-z]))";
+  }
+
   const REGION_CONFIGS = [
-    ["🇭🇰 香港", "🇭🇰 香港节点", "(?i)^(?!.*(?:落地|landing|exit|自建)).*(?:香港|港澳|港区|hong ?kong|hongkong|🇭🇰|港服|港线|(^|[^a-z])(hkg|hk)($|[^a-z]))"],
-    ["🇹🇼 台湾", "🇹🇼 台湾节点", "(?i)^(?!.*(?:落地|landing|exit|自建)).*(?:台湾|臺灣|台灣|taiwan|taipei|台北|🇹🇼|formosa|(^|[^a-z])(tw|tpe)($|[^a-z]))"],
-    ["🇯🇵 日本", "🇯🇵 日本节点", "(?i)^(?!.*(?:落地|landing|exit|自建)).*(?:日本|japan|tokyo|東京|osaka|大阪|🇯🇵|(^|[^a-z])(jp|tyo|nrt|hnd)($|[^a-z]))"],
-    ["🇸🇬 新加坡", "🇸🇬 新加坡节点", "(?i)^(?!.*(?:落地|landing|exit|自建)).*(?:新加坡|singapore|狮城|獅城|星洲|🇸🇬|(^|[^a-z])(sg|sin|sgp)($|[^a-z]))"],
-    ["🇺🇸 美国", "🇺🇸 美国节点", "(?i)^(?!.*(?:落地|landing|exit|自建)).*(?:美国|美國|united ?states|seattle|san ?jose|los ?angeles|new ?york|🇺🇸|(^|[^a-z])(usa|us|lax|sfo|sea|nyc|jfk|ord|dfw|atl|sjc)($|[^a-z]))"],
+    ["🇭🇰 香港", "🇭🇰 香港节点", regionFilter("香港|港澳|港区|hong ?kong|hongkong|🇭🇰|港服|港线", "hkg|hk")],
+    ["🇹🇼 台湾", "🇹🇼 台湾节点", regionFilter("台湾|臺灣|台灣|taiwan|taipei|台北|🇹🇼|formosa", "tw|tpe")],
+    ["🇯🇵 日本", "🇯🇵 日本节点", regionFilter("日本|japan|tokyo|東京|osaka|大阪|🇯🇵", "jp|tyo|nrt|hnd")],
+    ["🇸🇬 新加坡", "🇸🇬 新加坡节点", regionFilter("新加坡|singapore|狮城|獅城|星洲|🇸🇬", "sg|sin|sgp")],
+    ["🇺🇸 美国", "🇺🇸 美国节点", regionFilter("美国|美國|united ?states|seattle|san ?jose|los ?angeles|new ?york|🇺🇸", "usa|us|lax|sfo|sea|nyc|jfk|ord|dfw|atl|sjc")],
   ];
 
   const RULE_BINDINGS = [
@@ -316,7 +328,7 @@ function main(config, profileName) {
     const excluded = new RegExp(COMMON_EXCLUDE.replace(/^\(\?i\)/, ""), "i");
     const safeNodes = unique(inline.filter(p =>
       p.name !== CHAIN_GROUP && p.name !== CHAIN_UPSTREAM_AUTO &&
-      !excluded.test(p.name) && !CHAIN_LANDING_NAME_RE.test(p.name) &&
+      !excluded.test(p.name) && !isLandingNode(p.name) &&
       !reachesChain(p.name)
     ).map(p => p.name));
     const safeProviders = entries.filter(([name]) => !reachesChain(name)).map(([name]) => name);
@@ -368,14 +380,14 @@ function main(config, profileName) {
     const regionFallbackNames = REGION_CONFIGS.map(([baseName]) => `${baseName}故障转移`);
     const groups = [];
 
-    // 1. Business routing groups.
-    for (const [optionName, name, proxies] of POLICY_GROUPS) {
-      if (isOptionEnabled(optionName)) groups.push(selectGroup(name, orderedPolicyChoices(proxies)));
-    }
-
-    // 2. Regional manual groups: regional auto + failover + actual nodes.
+    // 1. Regional manual groups: regional auto + failover + actual nodes.
     for (const [baseName, mainName, filter] of REGION_CONFIGS) {
       groups.push(regionSelectGroup(mainName, baseName, filter));
+    }
+
+    // 2. Business routing groups.
+    for (const [optionName, name, proxies] of POLICY_GROUPS) {
+      if (isOptionEnabled(optionName)) groups.push(selectGroup(name, orderedPolicyChoices(proxies)));
     }
 
     // 3. Regional auto groups.
@@ -733,7 +745,7 @@ function main(config, profileName) {
 
     for (const proxy of config.proxies) {
       if (!proxy || typeof proxy !== "object") continue;
-      if (typeof proxy.name !== "string" || !CHAIN_LANDING_NAME_RE.test(proxy.name)) continue;
+      if (typeof proxy.name !== "string" || !isLandingNode(proxy.name)) continue;
       if (proxy.type === "direct" || proxy.type === "reject") continue;
 
       // Respect subscription/custom definitions that already specify their own chain.

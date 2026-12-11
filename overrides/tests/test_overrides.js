@@ -38,6 +38,48 @@ function byName(config, name) {
   return group;
 }
 
+// The Bettbox core uses regexp2 on the final name, with backtick-delimited filters.
+// Exercise the emitted patterns locally; these cases use shared JS/.NET regex syntax.
+function filterMatches(pattern, name) {
+  return pattern.split(String.fromCharCode(96)).some(part => {
+    const ignoreCase = part.startsWith("(?i)");
+    return new RegExp(ignoreCase ? part.slice(4) : part, ignoreCase ? "i" : "").test(name);
+  });
+}
+
+function includesNode(group, name) {
+  return (!group.filter || filterMatches(group.filter, name)) &&
+    (!group["exclude-filter"] || !filterMatches(group["exclude-filter"], name));
+}
+
+function assertBaseline(client, result, input, options = {}) {
+  if (!process.env.RULEFORGE_BASELINE_DIR) return;
+  const reference = apply(client, input, options, process.env.RULEFORGE_BASELINE_DIR);
+  if (client === "bettbox") {
+    const names = [
+      ...(input.proxies || []).map(proxy => proxy.name),
+      "HK 01", "Hong Kong", "hkabc", "TPE 01", "JP 01", "大阪", "SG 01", "US 01",
+      "Tokyo landing", "SG 试用", "剩余流量", "2.5 GiB / 100 GB", "通用 01", "HK\nUS 2",
+    ];
+    for (const groupName of [...MAIN, ...AUTO, ...FALLBACK, "🌍 全部节点"]) {
+      const previous = byName(reference, groupName);
+      const current = byName(result, groupName);
+      for (const key of ["filter", "exclude-filter"]) {
+        if (!previous[key]) continue;
+        for (const name of names) {
+          assert.equal(filterMatches(current[key], name), filterMatches(previous[key], name),
+            groupName + " changed " + key + " for " + name);
+        }
+        previous[key] = current[key]; // Only the spelling of these patterns should differ.
+      }
+    }
+    const groups = reference["proxy-groups"];
+    const isManual = group => MAIN.includes(group.name);
+    reference["proxy-groups"] = [...groups.filter(isManual), ...groups.filter(group => !isManual(group))];
+  }
+  assert.deepEqual(result, reference);
+}
+
 function assertGraph(config) {
   const groups = config["proxy-groups"];
   assert.equal(new Set(groups.map(group => group.name)).size, groups.length, "duplicate group names");
@@ -237,9 +279,7 @@ for (const client of CLIENTS) {
         assert.deepEqual(result[key], input[key], `${key} changed`);
       }
       assertRepeated(client, result);
-      if (process.env.RULEFORGE_BASELINE_DIR) {
-        assert.deepEqual(result, apply(client, input, {}, process.env.RULEFORGE_BASELINE_DIR));
-      }
+      assertBaseline(client, result, input);
     });
   }
 
@@ -254,9 +294,7 @@ for (const client of CLIENTS) {
     assert.ok(Object.values(result["rule-providers"]).every(provider => provider.proxy === "DIRECT"));
     assertGraph(result);
     assertRepeated(client, result, options);
-    if (process.env.RULEFORGE_BASELINE_DIR) {
-      assert.deepEqual(result, apply(client, ordinaryFixtures.inline, options, process.env.RULEFORGE_BASELINE_DIR));
-    }
+    assertBaseline(client, result, ordinaryFixtures.inline, options);
   });
 
   test(`${client}: catch-all collision preserves subscription chain and generated catch-all`, () => {
@@ -587,6 +625,80 @@ test("clash-party: engine wrapper names cannot collide with existing inline node
   assert.deepEqual(byName(result, "uplink").proxies, ["uplink ·内核 2"]);
   assertGraph(result);
   assertRepeated("clash-party", result);
+});
+
+test("bettbox: only manual region groups precede the business policies", () => {
+  const baseline = apply("bettbox", ordinaryFixtures.inline);
+  const names = baseline["proxy-groups"].map(group => group.name);
+  const tail = [...AUTO, ...FALLBACK, "🚀 节点选择", "🌍 全部节点", CATCH_ALL];
+  assert.deepEqual(names.slice(0, MAIN.length + 2), [...MAIN, "🧠 Gemini", "🤖 AI"]);
+  assert.deepEqual(names.slice(-tail.length), tail);
+  for (const [i, name] of MAIN.entries()) {
+    assert.deepEqual(byName(baseline, name).proxies, [AUTO[i], FALLBACK[i]]);
+  }
+  const withoutGemini = apply("bettbox", ordinaryFixtures.inline, { Gemini: false });
+  const otherNames = withoutGemini["proxy-groups"].map(group => group.name);
+  assert.deepEqual(otherNames, names.filter(name => name !== "🧠 Gemini"));
+});
+
+test("bettbox: bundle prefix does not exclude a real node or select its region", () => {
+  const output = apply("bettbox", ordinaryFixtures.inline);
+  const cases = ["HK", "TPE", "JP", "SG", "US"];
+  for (const [i, regionCode] of cases.entries()) {
+    const wrongRegionCode = cases[(i + 1) % cases.length];
+    const name = "[ 套餐 [VIP] 自建 " + wrongRegionCode + " ] - " + regionCode + " 01";
+    for (const groupName of [MAIN[i], AUTO[i], FALLBACK[i], "🌍 全部节点"]) {
+      assert.ok(includesNode(byName(output, groupName), name), groupName + " excluded " + name);
+    }
+    assert.equal(includesNode(byName(output, MAIN[(i + 1) % cases.length]), name), false);
+    assert.equal(includesNode(byName(output, MAIN[i]), "[ " + regionCode + " ] - 通用 01"), false);
+    assert.equal(includesNode(byName(output, MAIN[i]), "[ 机场 ] - x" + regionCode + "x"), false);
+  }
+  assert.ok(includesNode(byName(output, MAIN[0]), "[ 套餐 ] - 香港 01-2"));
+});
+
+test("bettbox: bundle still filters notices, counters and landing nodes by their original names", () => {
+  const output = apply("bettbox", {});
+  const all = byName(output, "🌍 全部节点");
+  const hk = byName(output, MAIN[0]);
+  for (const name of [
+    "HK 试用 01", "[ 香港 ] - HK 试用 01", "[ 香港 ] - 2.5 GiB / 100 GB",
+    "[ 机场 ] - [ 套餐 ] - HK 01", "[香港套餐] HK 01",
+  ]) assert.equal(includesNode(all, name), false, name);
+  assert.ok(includesNode(all, "[ 套餐 ] - HK 自建落地"));
+  assert.equal(includesNode(hk, "[ 套餐 ] - HK 自建落地"), false);
+});
+
+test("bettbox: bundle-shaped names do not add a dialer from the prefix or lose explicit chains", () => {
+  const plain = "[ 自建套餐 ] - HK 01";
+  const landing = "[ 机场 ] - HK 落地";
+  const pinned = "[ 机场 ] - US 落地";
+  const options = { "链式代理": true };
+  const result = apply("bettbox", {
+    proxies: [node(plain), node(landing), node(pinned, { "dialer-proxy": plain })],
+  }, options);
+  assert.equal(result.proxies[0]["dialer-proxy"], undefined);
+  assert.equal(result.proxies[1]["dialer-proxy"], CHAIN);
+  assert.equal(result.proxies[2]["dialer-proxy"], plain);
+  assert.deepEqual(result.proxies.map(proxy => proxy.name), [plain, landing, pinned]);
+  for (const name of [CHAIN, CHAIN_UPSTREAM]) {
+    assert.ok(includesNode(byName(result, name), plain));
+    assert.equal(includesNode(byName(result, name), landing), false);
+  }
+  assert.deepEqual(byName(result, CHAIN_UPSTREAM).proxies, [plain]);
+  assertRepeated("bettbox", result, options);
+});
+
+test("bettbox: AI rules retain priority over generic groups and respect the AI switch", () => {
+  const output = apply("bettbox", {});
+  const providerNames = output.rules
+    .filter(rule => rule.startsWith("RULE-SET,")).map(rule => rule.split(",")[1]);
+  assert.deepEqual(providerNames.filter(name => ["Gemini", "AI", "GlobalMedia", "GlobalSites"].includes(name)),
+    ["Gemini", "AI", "GlobalMedia", "GlobalSites"]);
+  const disabled = apply("bettbox", {}, { AI: false });
+  assert.ok(!disabled["proxy-groups"].some(g => g.name === "🤖 AI"));
+  assert.ok(!disabled["rule-providers"].AI);
+  assert.ok(!disabled.rules.some(rule => rule.startsWith("RULE-SET,AI,")));
 });
 
 test("bettbox: chain upstream is an isolated hidden probe", () => {
