@@ -1,16 +1,18 @@
-# proxy-rules 规则发布仓库
+# RuleForge 规则维护与订阅
 
 中文 | [English](README.en.md)
 
-`proxy-rules` 使用一份规范化源数据生成 QuanX、Loon、Clash 和 Mihomo 的规则订阅、Mihomo MRS 二进制规则、图标清单与发布页。仓库把上游规则当作输入，先完成归一化、分类、重分类和保护例外处理，再输出到 `dist/`、`snippets/` 和公开 Pages。
+RuleForge 从一份规则源生成 Quantumult X、Loon、Clash、Mihomo 和 sing-box 的规则集与配置片段。
 
-## 项目定位
+## 先选入口
 
-- 单一源数据维护多客户端规则。
-- 叶子分类只作为内部维护和聚合输入，不作为默认公开订阅入口。
-- 公开规则订阅只发布大规则聚合和独立品牌桶。
-- 场景入口负责日常使用，维护层分类负责审计、补充和回归。
-- `dist/` 是生成产物，`sources/` 和 `overrides/` 是维护源。
+| 要做什么 | 去哪里 |
+| --- | --- |
+| 导入或更新客户端规则 | [订阅发布页](https://anfeng-crystal.github.io/proxy-rules-dist/) · [公开发布仓 `proxy-rules-dist`](https://github.com/anfeng-crystal/proxy-rules-dist) |
+| 增删域名、调整归类或直连例外 | `proxy-rules` 源仓（维护权限），修改 `sources/` 或 `overrides/*.json`，通过构建发布 |
+| 更新客户端覆写脚本 | [发布仓的覆写入口](https://github.com/anfeng-crystal/proxy-rules-dist/tree/main/overrides)，按客户端选择对应脚本 |
+
+`proxy-rules-dist` 的规则文件是构建产物，不包含源仓的 `sources/` 或构建工具。规则内容更新后，只刷新对应的规则集；只有脚本有改动时才刷新覆写，不需要为一条域名规则重建订阅。
 
 ## 支持客户端
 
@@ -21,6 +23,8 @@
 - 官方 SFA / sing-box（原生 source JSON 规则与完整配置生成器）
 
 ## 规则结构
+
+此节仅适用于 `proxy-rules` 源仓。
 
 - `sources/catalog/categories.json`：叶子分类、策略名和维护顺序。
 - `sources/groups/composites.json`：内部聚合和公开大规则桶。
@@ -45,7 +49,7 @@ JetBrains 的 `jetbrains.com`（含更新、插件市场和下载子域名）及
 
 ## 发布地址
 
-- 公开主页：`https://anfeng-crystal.github.io/proxy-rules-dist/`
+- 公开主页：[按客户端查找订阅](https://anfeng-crystal.github.io/proxy-rules-dist/)
 - 中文说明：`README.md`
 - 英文副本：`README.en.md`
 - 规则清单：`manifest.json`
@@ -60,6 +64,7 @@ JetBrains 的 `jetbrains.com`（含更新、插件市场和下载子域名）及
 - Gemini Mihomo MRS：`mihomo-mrs/Gemini/Gemini.mrs`
 - Clash Providers：`snippets/clash-rule-providers.yaml`
 - Clash Rules：`snippets/clash-rules.yaml`
+- Bettbox JS 覆写：[bettbox.override.js](https://anfeng-crystal.github.io/proxy-rules-dist/overrides/bettbox.override.js)
 - Clash Party JS 覆写：`https://anfeng-crystal.github.io/proxy-rules-dist/overrides/clash-party.override.js`
 - Clash Verge Rev JS 覆写：`https://anfeng-crystal.github.io/proxy-rules-dist/overrides/clash-verge-rev.override.js`
 - 旧版共用覆写地址 `clash-party-verge-rev.override.js` 暂作兼容入口，新安装使用上面的客户端专用地址。
@@ -77,14 +82,15 @@ JetBrains 的 `jetbrains.com`（含更新、插件市场和下载子域名）及
 2. 按客户端导入远程规则片段。
 3. 默认订阅已经是大规则聚合，不需要逐个订阅叶子分类。
 4. 只想导入主流规则时，QuanX 使用 `snippets/quanx-mainstream-filter-remote.conf`，Loon 使用 `snippets/loon-mainstream-remote-rule.conf`。
-5. 需要精细维护时，修改 `sources/` 和 `overrides/` 的叶子输入，再由公开桶聚合发布。
-6. QuanX 的完整模板使用 `snippets/quanx-policy-groups.full.conf`。
-7. Loon 的完整模板使用 `snippets/loon-policy-groups.full.conf`。
-8. Clash Party 在「覆写」页粘贴对应 JS 地址并导入，再到目标订阅的「编辑信息 → 覆写」选中脚本，保存并刷新订阅。`.js` 地址不是机场订阅；在浏览器打开会显示源码。Clash Verge Rev 使用上面的专用 JS 地址；需要 YAML 模板时使用 `snippets/mihomo-clash-party-verge-rev.template.yaml`。
-9. 需要 Mihomo MRS 二进制规则时，使用 `snippets/mihomo-mrs-rule-providers.yaml`、`snippets/mihomo-mrs-rules.yaml` 或完整模板 `snippets/mihomo-mrs-clash-party-verge-rev.template.yaml`。
-10. 图标订阅分别使用 `snippets/quanx-policy-icons.conf`、`snippets/loon-policy-icons.conf` 和 `snippets/clash-icon-urls.yaml`。
+5. QuanX 的完整模板使用 `snippets/quanx-policy-groups.full.conf`。
+6. Loon 的完整模板使用 `snippets/loon-policy-groups.full.conf`。
+7. Clash Party 在「覆写」页粘贴对应 JS 地址并导入，再到目标订阅的「编辑信息 → 覆写」选中脚本，保存并刷新订阅。`.js` 地址不是机场订阅；在浏览器打开会显示源码。Clash Verge Rev 使用上面的专用 JS 地址；需要 YAML 模板时使用 `snippets/mihomo-clash-party-verge-rev.template.yaml`。
+8. 需要 Mihomo MRS 二进制规则时，使用 `snippets/mihomo-mrs-rule-providers.yaml`、`snippets/mihomo-mrs-rules.yaml` 或完整模板 `snippets/mihomo-mrs-clash-party-verge-rev.template.yaml`。
+9. 图标订阅分别使用 `snippets/quanx-policy-icons.conf`、`snippets/loon-policy-icons.conf` 和 `snippets/clash-icon-urls.yaml`。
 
 ## 本地构建
+
+此节仅适用于 `proxy-rules` 源仓。
 
 ```bash
 PYTHONPATH=src python3 -m unittest discover -s tests
@@ -101,6 +107,8 @@ PYTHONPATH=src python3 -m ruleforge.cli build \
 ```
 
 ## 目录结构
+
+此节仅适用于 `proxy-rules` 源仓。
 
 ```text
 sources/
@@ -132,7 +140,7 @@ site/
 - `dist/` 是构建产物，不建议手工编辑。
 - 保护域名和误杀修正优先放到 `overrides/exceptions.json`。
 - 新服务先建叶子分类，再放入对应公开大规则桶；默认发布层不暴露维护层分类。
-- 公开页面和发布快照使用同一路径，日常使用优先 Pages，归档和回滚优先 Releases。
+- 日常订阅使用 Pages 固定地址；需要复核或回滚时再查对应发布快照。
 - `dist/quanx`、`dist/loon`、`dist/clash`、`dist/mihomo` 和 `dist/mihomo-mrs` 只发布公开 allowlist 文件。
 - Mihomo MRS 文件只承载 `domain` 行为可表达的域名规则；`DOMAIN-KEYWORD`、`USER-AGENT`、`IP-CIDR`、`GEOIP` 等 classical 规则会在 MRS rules 片段和完整模板中补到对应 `RULE-SET` 前面。
 
