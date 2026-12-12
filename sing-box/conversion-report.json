@@ -597,9 +597,9 @@
       "dns_url": "https://anfeng-crystal.github.io/proxy-rules-dist/sing-box/Pinduoduo/Pinduoduo.dns.json"
     },
     "Domestic": {
-      "input_rules": 111741,
+      "input_rules": 111742,
       "input_types": {
-        "domain": 370,
+        "domain": 371,
         "domain_keyword": 2,
         "domain_suffix": 111185,
         "geoip": 1,
@@ -607,16 +607,16 @@
         "ip_cidr6": 31,
         "user_agent": 21
       },
-      "emitted_input_rules": 111719,
+      "emitted_input_rules": 111720,
       "emitted_input_types": {
-        "domain": 370,
+        "domain": 371,
         "domain_keyword": 2,
         "domain_suffix": 111185,
         "ip_cidr": 131,
         "ip_cidr6": 31
       },
-      "route_rules": 111719,
-      "dns_rules": 111557,
+      "route_rules": 111720,
+      "dns_rules": 111558,
       "headless_route_rules": 2,
       "headless_dns_rules": 1,
       "source_labels": {
@@ -647,7 +647,7 @@
         "override:ChinaCloud.json": 3,
         "override:ChinaMedia.json": 4,
         "override:DeepSeek.json": 2,
-        "override:Direct.json": 7,
+        "override:Direct.json": 8,
         "override:Douyin.json": 2,
         "override:EducationCN.json": 4,
         "override:GovCN.json": 5,
@@ -2346,9 +2346,9 @@
       "dns_url": "https://anfeng-crystal.github.io/proxy-rules-dist/sing-box/GlobalMedia/GlobalMedia.dns.json"
     }
   },
-  "input_rules": 427120,
-  "route_rules": 426964,
-  "dns_rules": 423951,
+  "input_rules": 427121,
+  "route_rules": 426965,
+  "dns_rules": 423952,
   "omitted_count": 155,
   "moved_count": 1,
   "normalized_cidr_count": 4,
