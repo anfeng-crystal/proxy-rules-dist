@@ -2,10 +2,15 @@
 # 平台 / Platform: QuanX
 # 分类 / Category: Gemini
 HOST,ai.google.dev,Gemini
+HOST,aicode.clients.google.com,Gemini
+HOST,aicode.clients6.google.com,Gemini
+HOST,alkalicore-pa.clients.google.com,Gemini
 HOST,alkalicore-pa.clients6.google.com,Gemini
+HOST,alkalimakersuite-pa.clients.google.com,Gemini
 HOST,alkalimakersuite-pa.clients6.google.com,Gemini
 HOST,antigravity-pa.googleapis.com,Gemini
 HOST,antigravity.googleapis.com,Gemini
+HOST,antigravity.static.usercontent.goog,Gemini
 HOST,appsgenaiserver-pa.clients.google.com,Gemini
 HOST,appsgenaiserver-pa.clients6.google.com,Gemini
 HOST,appsgenaiserver-pa.googleapis.com,Gemini
@@ -19,6 +24,7 @@ HOST,generativelanguage.googleapis.com,Gemini
 HOST,makersuite.google.com,Gemini
 HOST,notebooklm-pa.googleapis.com,Gemini
 HOST,notebooklm.googleapis.com,Gemini
+HOST,webchannel-alkalimakersuite-pa.clients.google.com,Gemini
 HOST,webchannel-alkalimakersuite-pa.clients6.google.com,Gemini
 HOST-KEYWORD,colab,Gemini
 HOST-KEYWORD,developerprofiles,Gemini

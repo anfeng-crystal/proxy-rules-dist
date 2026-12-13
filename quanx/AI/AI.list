@@ -3,10 +3,15 @@
 # 分类 / Category: AI
 HOST,accounts.x.ai,AI
 HOST,ai.google.dev,AI
+HOST,aicode.clients.google.com,AI
+HOST,aicode.clients6.google.com,AI
+HOST,alkalicore-pa.clients.google.com,AI
 HOST,alkalicore-pa.clients6.google.com,AI
+HOST,alkalimakersuite-pa.clients.google.com,AI
 HOST,alkalimakersuite-pa.clients6.google.com,AI
 HOST,antigravity-pa.googleapis.com,AI
 HOST,antigravity.googleapis.com,AI
+HOST,antigravity.static.usercontent.goog,AI
 HOST,api.anthropic.com,AI
 HOST,api.cursor.com,AI
 HOST,api.mistral.ai,AI
@@ -69,6 +74,7 @@ HOST,setup.auth.openai.com,AI
 HOST,static.cloudflareinsights.com,AI
 HOST,statsigapi.net,AI
 HOST,sydney.bing.com,AI
+HOST,webchannel-alkalimakersuite-pa.clients.google.com,AI
 HOST,webchannel-alkalimakersuite-pa.clients6.google.com,AI
 HOST,workos.imgix.net,AI
 HOST-KEYWORD,colab,AI

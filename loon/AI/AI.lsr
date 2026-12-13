@@ -3,10 +3,15 @@
 # 分类 / Category: AI
 DOMAIN,accounts.x.ai
 DOMAIN,ai.google.dev
+DOMAIN,aicode.clients.google.com
+DOMAIN,aicode.clients6.google.com
+DOMAIN,alkalicore-pa.clients.google.com
 DOMAIN,alkalicore-pa.clients6.google.com
+DOMAIN,alkalimakersuite-pa.clients.google.com
 DOMAIN,alkalimakersuite-pa.clients6.google.com
 DOMAIN,antigravity-pa.googleapis.com
 DOMAIN,antigravity.googleapis.com
+DOMAIN,antigravity.static.usercontent.goog
 DOMAIN,api.anthropic.com
 DOMAIN,api.cursor.com
 DOMAIN,api.mistral.ai
@@ -69,6 +74,7 @@ DOMAIN,setup.auth.openai.com
 DOMAIN,static.cloudflareinsights.com
 DOMAIN,statsigapi.net
 DOMAIN,sydney.bing.com
+DOMAIN,webchannel-alkalimakersuite-pa.clients.google.com
 DOMAIN,webchannel-alkalimakersuite-pa.clients6.google.com
 DOMAIN,workos.imgix.net
 DOMAIN-KEYWORD,colab
