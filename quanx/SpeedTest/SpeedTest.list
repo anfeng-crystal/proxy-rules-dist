@@ -550,6 +550,7 @@ HOST,ookla.pvu.as6453.net,SpeedTest
 HOST,ookla.pye.as6453.net,SpeedTest
 HOST,ookla.radishnetworks.net,SpeedTest
 HOST,ookla.rbn.gr,SpeedTest
+HOST,ookla.scaleblade.com,SpeedTest
 HOST,ookla.services.proxad.net,SpeedTest
 HOST,ookla.sh.com.tr,SpeedTest
 HOST,ookla.siditelecom-isp.com.br,SpeedTest
@@ -1031,6 +1032,7 @@ HOST,speedminas.wifiguay.es,SpeedTest
 HOST,speedmum.n-tel.in,SpeedTest
 HOST,speednet-atn.brsserver.com.br,SpeedTest
 HOST,speednet.brsserver.com.br,SpeedTest
+HOST,speednetbc.brsserver.com.br,SpeedTest
 HOST,speednld.phoenixnap.com,SpeedTest
 HOST,speedperf.axione.fr,SpeedTest
 HOST,speedpilas.liberatel.es,SpeedTest
@@ -2230,6 +2232,7 @@ HOST,speedtest.sea1.hivelocity.net,SpeedTest
 HOST,speedtest.sea1.nitelusa.net,SpeedTest
 HOST,speedtest.seaside.ns.ca,SpeedTest
 HOST,speedtest.securenetfiber.com,SpeedTest
+HOST,speedtest.securing365.com,SpeedTest
 HOST,speedtest.sentco.net,SpeedTest
 HOST,speedtest.sercomm.com,SpeedTest
 HOST,speedtest.server.battern.eu,SpeedTest
