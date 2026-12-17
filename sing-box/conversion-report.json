@@ -888,22 +888,22 @@
       "dns_url": "https://anfeng-crystal.github.io/proxy-rules-dist/sing-box/Gemini/Gemini.dns.json"
     },
     "AI": {
-      "input_rules": 198,
+      "input_rules": 199,
       "input_types": {
         "domain": 76,
         "domain_keyword": 4,
-        "domain_suffix": 116,
+        "domain_suffix": 117,
         "ip_cidr": 2
       },
-      "emitted_input_rules": 198,
+      "emitted_input_rules": 199,
       "emitted_input_types": {
         "domain": 76,
         "domain_keyword": 4,
-        "domain_suffix": 116,
+        "domain_suffix": 117,
         "ip_cidr": 2
       },
-      "route_rules": 198,
-      "dns_rules": 196,
+      "route_rules": 199,
+      "dns_rules": 197,
       "headless_route_rules": 2,
       "headless_dns_rules": 1,
       "source_labels": {
@@ -913,7 +913,7 @@
         "blackmatrix7-openai-quanx": 34,
         "metacubex-anthropic-geosite": 19,
         "metacubex-google-gemini-geosite": 50,
-        "metacubex-openai-geosite": 16,
+        "metacubex-openai-geosite": 17,
         "override:AnthropicClaude.json": 1,
         "override:Cursor.json": 4,
         "override:GoogleGemini.json": 3,
@@ -2346,9 +2346,9 @@
       "dns_url": "https://anfeng-crystal.github.io/proxy-rules-dist/sing-box/GlobalMedia/GlobalMedia.dns.json"
     }
   },
-  "input_rules": 427139,
-  "route_rules": 426983,
-  "dns_rules": 423970,
+  "input_rules": 427140,
+  "route_rules": 426984,
+  "dns_rules": 423971,
   "omitted_count": 155,
   "moved_count": 1,
   "normalized_cidr_count": 4,

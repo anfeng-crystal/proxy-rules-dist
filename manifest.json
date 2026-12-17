@@ -731,8 +731,8 @@
       "name": "AI",
       "policy": "AI",
       "description": "Overseas AI services only.",
-      "rules": 198,
-      "source_count": 136,
+      "rules": 199,
+      "source_count": 137,
       "manual_count": 62,
       "includes": [
         {
@@ -806,9 +806,9 @@
       "license": "unknown",
       "local_fallback": "global-ai.svg",
       "mihomo_mrs_url": "https://anfeng-crystal.github.io/proxy-rules-dist/mihomo-mrs/AI/AI.mrs",
-      "mihomo_mrs_rules": 192,
+      "mihomo_mrs_rules": 193,
       "mihomo_mrs_omitted": 6,
-      "mihomo_mrs_bytes": 1913
+      "mihomo_mrs_bytes": 1917
     },
     {
       "name": "Dev",
@@ -1738,7 +1738,7 @@
       },
       {
         "name": "AI",
-        "rules": 198
+        "rules": 199
       },
       {
         "name": "Apple",
@@ -1909,10 +1909,10 @@
         "bytes": 715
       },
       "AI": {
-        "rules": 192,
+        "rules": 193,
         "omitted": 6,
         "path": "mihomo-mrs/AI/AI.mrs",
-        "bytes": 1913
+        "bytes": 1917
       },
       "Dev": {
         "rules": 53,
