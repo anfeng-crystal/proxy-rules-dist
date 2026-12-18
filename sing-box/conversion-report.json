@@ -815,26 +815,26 @@
       "dns_url": "https://anfeng-crystal.github.io/proxy-rules-dist/sing-box/Domestic/Domestic.dns.json"
     },
     "SpeedTest": {
-      "input_rules": 3571,
+      "input_rules": 3574,
       "input_types": {
-        "domain": 3454,
+        "domain": 3457,
         "domain_keyword": 1,
         "domain_suffix": 115,
         "user_agent": 1
       },
-      "emitted_input_rules": 3570,
+      "emitted_input_rules": 3573,
       "emitted_input_types": {
-        "domain": 3454,
+        "domain": 3457,
         "domain_keyword": 1,
         "domain_suffix": 115
       },
-      "route_rules": 3570,
-      "dns_rules": 3570,
+      "route_rules": 3573,
+      "dns_rules": 3573,
       "headless_route_rules": 1,
       "headless_dns_rules": 1,
       "source_labels": {
         "blackmatrix7-speedtest-quanx": 10,
-        "sukka-speedtest-domainset": 3561
+        "sukka-speedtest-domainset": 3564
       },
       "omitted_count": 1,
       "omitted": [
@@ -2346,9 +2346,9 @@
       "dns_url": "https://anfeng-crystal.github.io/proxy-rules-dist/sing-box/GlobalMedia/GlobalMedia.dns.json"
     }
   },
-  "input_rules": 427143,
-  "route_rules": 426987,
-  "dns_rules": 423974,
+  "input_rules": 427146,
+  "route_rules": 426990,
+  "dns_rules": 423977,
   "omitted_count": 155,
   "moved_count": 1,
   "normalized_cidr_count": 4,
