@@ -705,9 +705,9 @@
       "name": "Gemini",
       "policy": "Gemini",
       "description": "Google Gemini, AI Studio, and NotebookLM endpoints.",
-      "rules": 66,
-      "source_count": 63,
-      "manual_count": 3,
+      "rules": 69,
+      "source_count": 68,
+      "manual_count": 1,
       "includes": [
         {
           "name": "GoogleGemini",
@@ -723,17 +723,17 @@
       "license_url": "https://github.com/lobehub/lobe-icons/blob/main/LICENSE",
       "local_fallback": "gemini.svg",
       "mihomo_mrs_url": "https://anfeng-crystal.github.io/proxy-rules-dist/mihomo-mrs/Gemini/Gemini.mrs",
-      "mihomo_mrs_rules": 63,
+      "mihomo_mrs_rules": 66,
       "mihomo_mrs_omitted": 3,
-      "mihomo_mrs_bytes": 715
+      "mihomo_mrs_bytes": 746
     },
     {
       "name": "AI",
       "policy": "AI",
       "description": "Overseas AI services only.",
-      "rules": 199,
-      "source_count": 137,
-      "manual_count": 62,
+      "rules": 202,
+      "source_count": 142,
+      "manual_count": 60,
       "includes": [
         {
           "name": "OpenAI",
@@ -806,9 +806,9 @@
       "license": "unknown",
       "local_fallback": "global-ai.svg",
       "mihomo_mrs_url": "https://anfeng-crystal.github.io/proxy-rules-dist/mihomo-mrs/AI/AI.mrs",
-      "mihomo_mrs_rules": 193,
+      "mihomo_mrs_rules": 196,
       "mihomo_mrs_omitted": 6,
-      "mihomo_mrs_bytes": 1917
+      "mihomo_mrs_bytes": 1965
     },
     {
       "name": "Dev",
@@ -1738,7 +1738,7 @@
       },
       {
         "name": "AI",
-        "rules": 199
+        "rules": 202
       },
       {
         "name": "Apple",
@@ -1903,16 +1903,16 @@
         "bytes": 39271
       },
       "Gemini": {
-        "rules": 63,
+        "rules": 66,
         "omitted": 3,
         "path": "mihomo-mrs/Gemini/Gemini.mrs",
-        "bytes": 715
+        "bytes": 746
       },
       "AI": {
-        "rules": 193,
+        "rules": 196,
         "omitted": 6,
         "path": "mihomo-mrs/AI/AI.mrs",
-        "bytes": 1917
+        "bytes": 1965
       },
       "Dev": {
         "rules": 53,
