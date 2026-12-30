@@ -82,6 +82,7 @@ HOST,servd-anthropic-website.b-cdn.net,AI
 HOST,setup.auth.openai.com,AI
 HOST,static.cloudflareinsights.com,AI
 HOST,statsigapi.net,AI
+HOST,stitch.googleapis.com,AI
 HOST,sydney.bing.com,AI
 HOST,webchannel-alkalimakersuite-pa.clients.google.com,AI
 HOST,webchannel-alkalimakersuite-pa.clients6.google.com,AI
@@ -192,6 +193,7 @@ HOST-SUFFIX,sentry.io,AI
 HOST-SUFFIX,sora.com,AI
 HOST-SUFFIX,stability.ai,AI
 HOST-SUFFIX,statsig.com,AI
+HOST-SUFFIX,stitch.google.com,AI
 HOST-SUFFIX,stitch.withgoogle.com,AI
 HOST-SUFFIX,stripe.com,AI
 HOST-SUFFIX,tab-browser.com,AI

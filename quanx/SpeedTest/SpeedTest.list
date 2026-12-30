@@ -19,6 +19,7 @@ HOST,adn1speedtest.turktelekom.com.tr,SpeedTest
 HOST,aftermath.allpointsbroadband.net,SpeedTest
 HOST,afyonspeedtest.fixnet.com.tr,SpeedTest
 HOST,airspeed.airwavesinternet.com,SpeedTest
+HOST,ak.dropmail.icu,SpeedTest
 HOST,akrd-speedtest.loni.org,SpeedTest
 HOST,albuquerque-speedtest.sacredwindcommunications.com,SpeedTest
 HOST,albynynp-ookla01.gonetspeed.com,SpeedTest
@@ -1045,6 +1046,7 @@ HOST,speedme.ir,SpeedTest
 HOST,speedminas.wifiguay.es,SpeedTest
 HOST,speedmum.n-tel.in,SpeedTest
 HOST,speednet-atn.brsserver.com.br,SpeedTest
+HOST,speednet-jutaitelecom.brsserver.com.br,SpeedTest
 HOST,speednet.brsserver.com.br,SpeedTest
 HOST,speednetbc.brsserver.com.br,SpeedTest
 HOST,speednld.phoenixnap.com,SpeedTest
