@@ -682,8 +682,8 @@
       "name": "SpeedTest",
       "policy": "SpeedTest",
       "description": "Network throughput and speed test endpoints.",
-      "rules": 3623,
-      "source_count": 3623,
+      "rules": 3624,
+      "source_count": 3624,
       "manual_count": 0,
       "includes": [
         {
@@ -697,16 +697,16 @@
       "license": "unknown",
       "local_fallback": "speedtest.svg",
       "mihomo_mrs_url": "https://anfeng-crystal.github.io/proxy-rules-dist/mihomo-mrs/SpeedTest/SpeedTest.mrs",
-      "mihomo_mrs_rules": 3621,
+      "mihomo_mrs_rules": 3622,
       "mihomo_mrs_omitted": 2,
-      "mihomo_mrs_bytes": 39315
+      "mihomo_mrs_bytes": 39389
     },
     {
       "name": "Gemini",
       "policy": "Gemini",
       "description": "Google Gemini, AI Studio, and NotebookLM endpoints.",
-      "rules": 71,
-      "source_count": 70,
+      "rules": 72,
+      "source_count": 71,
       "manual_count": 1,
       "includes": [
         {
@@ -723,16 +723,16 @@
       "license_url": "https://github.com/lobehub/lobe-icons/blob/main/LICENSE",
       "local_fallback": "gemini.svg",
       "mihomo_mrs_url": "https://anfeng-crystal.github.io/proxy-rules-dist/mihomo-mrs/Gemini/Gemini.mrs",
-      "mihomo_mrs_rules": 68,
+      "mihomo_mrs_rules": 69,
       "mihomo_mrs_omitted": 3,
-      "mihomo_mrs_bytes": 757
+      "mihomo_mrs_bytes": 771
     },
     {
       "name": "AI",
       "policy": "AI",
       "description": "Overseas AI services only.",
-      "rules": 204,
-      "source_count": 144,
+      "rules": 205,
+      "source_count": 145,
       "manual_count": 60,
       "includes": [
         {
@@ -806,9 +806,9 @@
       "license": "unknown",
       "local_fallback": "global-ai.svg",
       "mihomo_mrs_url": "https://anfeng-crystal.github.io/proxy-rules-dist/mihomo-mrs/AI/AI.mrs",
-      "mihomo_mrs_rules": 198,
+      "mihomo_mrs_rules": 199,
       "mihomo_mrs_omitted": 6,
-      "mihomo_mrs_bytes": 1981
+      "mihomo_mrs_bytes": 1979
     },
     {
       "name": "Dev",
@@ -1734,11 +1734,11 @@
       },
       {
         "name": "SpeedTest",
-        "rules": 3623
+        "rules": 3624
       },
       {
         "name": "AI",
-        "rules": 204
+        "rules": 205
       },
       {
         "name": "Apple",
@@ -1897,22 +1897,22 @@
         "bytes": 276
       },
       "SpeedTest": {
-        "rules": 3621,
+        "rules": 3622,
         "omitted": 2,
         "path": "mihomo-mrs/SpeedTest/SpeedTest.mrs",
-        "bytes": 39315
+        "bytes": 39389
       },
       "Gemini": {
-        "rules": 68,
+        "rules": 69,
         "omitted": 3,
         "path": "mihomo-mrs/Gemini/Gemini.mrs",
-        "bytes": 757
+        "bytes": 771
       },
       "AI": {
-        "rules": 198,
+        "rules": 199,
         "omitted": 6,
         "path": "mihomo-mrs/AI/AI.mrs",
-        "bytes": 1981
+        "bytes": 1979
       },
       "Dev": {
         "rules": 53,
