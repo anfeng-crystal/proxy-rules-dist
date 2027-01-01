@@ -682,8 +682,8 @@
       "name": "SpeedTest",
       "policy": "SpeedTest",
       "description": "Network throughput and speed test endpoints.",
-      "rules": 3624,
-      "source_count": 3624,
+      "rules": 3627,
+      "source_count": 3627,
       "manual_count": 0,
       "includes": [
         {
@@ -697,9 +697,9 @@
       "license": "unknown",
       "local_fallback": "speedtest.svg",
       "mihomo_mrs_url": "https://anfeng-crystal.github.io/proxy-rules-dist/mihomo-mrs/SpeedTest/SpeedTest.mrs",
-      "mihomo_mrs_rules": 3622,
+      "mihomo_mrs_rules": 3625,
       "mihomo_mrs_omitted": 2,
-      "mihomo_mrs_bytes": 39389
+      "mihomo_mrs_bytes": 39425
     },
     {
       "name": "Gemini",
@@ -1734,7 +1734,7 @@
       },
       {
         "name": "SpeedTest",
-        "rules": 3624
+        "rules": 3627
       },
       {
         "name": "AI",
@@ -1897,10 +1897,10 @@
         "bytes": 276
       },
       "SpeedTest": {
-        "rules": 3622,
+        "rules": 3625,
         "omitted": 2,
         "path": "mihomo-mrs/SpeedTest/SpeedTest.mrs",
-        "bytes": 39389
+        "bytes": 39425
       },
       "Gemini": {
         "rules": 69,
