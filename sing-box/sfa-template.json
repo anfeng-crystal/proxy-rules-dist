@@ -37,13 +37,15 @@
     "rules": [
       {
         "domain": [
-          "localhost"
+          "localhost",
+          "nekocloud.host"
         ],
         "domain_suffix": [
           ".local",
           ".lan",
           ".home.arpa",
-          ".localdomain"
+          ".localdomain",
+          "nekocloud.host"
         ],
         "action": "route",
         "server": "local"
@@ -654,13 +656,15 @@
       },
       {
         "domain": [
-          "localhost"
+          "localhost",
+          "nekocloud.host"
         ],
         "domain_suffix": [
           ".local",
           ".lan",
           ".home.arpa",
-          ".localdomain"
+          ".localdomain",
+          "nekocloud.host"
         ],
         "action": "route",
         "outbound": "RF:DIRECT"

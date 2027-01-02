@@ -52,7 +52,7 @@ EXTRA_DOMESTIC = (
     "Meituan", "Pinduoduo",
 )
 EXTRA_CATEGORIES = EXTRA_FOREIGN + EXTRA_DOMESTIC
-LOCAL_DOMAINS = {"domain": ["localhost"], "domain_suffix": [".local", ".lan", ".home.arpa", ".localdomain"]}
+LOCAL_DOMAINS = {"domain": ["localhost", "nekocloud.host"], "domain_suffix": [".local", ".lan", ".home.arpa", ".localdomain", "nekocloud.host"]}
 MICROSOFT_LOGIN = ["login.live.com", "logincdn.msauth.net"]
 DEFAULT_CNIP_URL = "https://raw.githubusercontent.com/SagerNet/sing-geoip/rule-set/geoip-cn.srs"
 DEPENDENCY_KEYS = frozenset({
