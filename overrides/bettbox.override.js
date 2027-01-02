@@ -10,7 +10,7 @@ const Compatible_With_Bettbox = {
 
 // RuleForge Bettbox JavaScript override.
 // Bettbox >= v1.18.8 visual options compatible.
-// Keep subscription proxies and DNS in the client; rebuild groups, providers and rules.
+// Keep actual subscription proxies and DNS in the client; rebuild groups, providers and rules.
 // Chain proxy support is opt-in and disabled by default.
 // Existing subscription chain dependencies are preserved automatically, even when chain mode is off.
 
@@ -189,7 +189,40 @@ function main(config, profileName) {
   config["proxy-groups"] = buildGroups();
   config.rules = buildRules();
 
+  // Bettbox deduplicates member proxies by content (excluding name) after main().
+  // Do not let an earlier usage notice consume a real connection's fingerprint.
+  if (typeof BettboxContext === "undefined" || BettboxContext.isAggregation === true) {
+    removeUnreferencedUsageNotices();
+  }
+
   return config;
+
+  function removeUnreferencedUsageNotices() {
+    if (!Array.isArray(config.proxies)) return;
+
+    // Match complete status labels with values, not arbitrary keywords in node names.
+    const traffic = /^(?:剩余流量|流量剩余)\s*[:：]\s*\d+(?:\.\d+)?\s*(?:[KMGTPE]i?B|B)(?:\s*[/／]\s*\d+(?:\.\d+)?\s*(?:[KMGTPE]i?B|B))?$/i;
+    const reset = /^(?:距离下次重置剩余|距下次重置剩余|下次重置剩余)\s*[:：]\s*\d+\s*(?:天|小时|分钟)$/;
+    const expiry = /^(?:套餐到期|套餐到期时间|到期时间)\s*[:：]\s*\d{4}[-/]\d{1,2}[-/]\d{1,2}(?:\s+\d{1,2}:\d{2}(?::\d{2})?)?$/;
+
+    const required = new Set();
+    mapExternalProxyReferences(name => {
+      required.add(name);
+      return name;
+    });
+    for (const group of config["proxy-groups"]) {
+      if (Array.isArray(group.proxies)) {
+        for (const name of group.proxies) required.add(name);
+      }
+      if (typeof group["dialer-proxy"] === "string") required.add(group["dialer-proxy"]);
+    }
+
+    config.proxies = config.proxies.filter(proxy => {
+      if (!proxy || typeof proxy.name !== "string" || required.has(proxy.name)) return true;
+      const name = proxy.name.replace(BUNDLE_PREFIX_RE, "").trim();
+      return !traffic.test(name) && !reset.test(name) && !expiry.test(name);
+    });
+  }
 
   function isOptionEnabled(name) {
     return ruleOptionsEnable[name] !== false;

@@ -24,8 +24,9 @@ const node = (name, extra = {}) => ({
   cipher: "aes-128-gcm", password: "test-fixture", ...extra,
 });
 
-function apply(client, input, options = {}, root = ROOT) {
+function apply(client, input, options = {}, root = ROOT, bettboxContext) {
   const context = vm.createContext({ input: clone(input), options: clone(options) });
+  if (bettboxContext !== undefined) context.BettboxContext = clone(bettboxContext);
   const source = fs.readFileSync(path.join(root, `${client}.override.js`), "utf8");
   const optionName = client === "bettbox" ? "ruleOptionsEnable" : "RULEFORGE_OPTIONS";
   vm.runInContext(`${source}\nObject.assign(${optionName}, options); output = main(input, "test");`, context);
@@ -667,6 +668,85 @@ test("bettbox: bundle still filters notices, counters and landing nodes by their
   ]) assert.equal(includesNode(all, name), false, name);
   assert.ok(includesNode(all, "[ 套餐 ] - HK 自建落地"));
   assert.equal(includesNode(hk, "[ 套餐 ] - HK 自建落地"), false);
+});
+
+// Model the upstream content fingerprint and first-wins ordering for synthetic fixtures.
+// Real Bettbox v1.20.7: core/profile/merge.go (proxyFingerprint, mergeProfileConfigs).
+function mergedNodeNames(members) {
+  const seen = new Set();
+  const names = [];
+  function canonical(value) {
+    if (Array.isArray(value)) return value.map(canonical);
+    if (!value || typeof value !== "object") return value;
+    return Object.fromEntries(Object.keys(value).sort().map(key => [key, canonical(value[key])]));
+  }
+  for (const { prefix, config } of members) {
+    for (const { name, ...content } of config.proxies) {
+      const key = JSON.stringify(canonical(content));
+      if (seen.has(key)) continue;
+      seen.add(key);
+      names.push(prefix ? `[ ${prefix} ] - ${name}` : name);
+    }
+  }
+  return names;
+}
+
+test("bettbox: usage notices cannot consume real nodes before bundle deduplication", () => {
+  const real = node("🇭🇰Hong Kong 01 | 三网", {
+    type: "vless", server: "hk.example.test", uuid: "00000000-0000-4000-8000-000000000001",
+  });
+  const second = node("🇭🇰香港01", { type: "anytls", server: "hk2.example.test" });
+  const earlier = { proxies: [
+    { ...second, name: "剩余流量：10 GB" },
+    node("🇭🇰香港02", { type: "anytls", server: "hk3.example.test" }),
+  ] };
+  const neko = { proxies: [
+    ...["剩余流量：507.51 GB", "距离下次重置剩余：18 天", "套餐到期：2027-12-20"].map(name => ({ ...real, name })),
+    real, { ...real, name: "🇭🇰Hong Kong 02 | 移联", port: 8443 },
+    { ...real, name: "same connection alias" },
+    second,
+  ] };
+  const context = { isAggregation: true, members: [] };
+  for (const prefix of ["", "neko"]) {
+    const members = [
+      { prefix: "", config: apply("bettbox", earlier, {}, ROOT, context) },
+      { prefix, config: apply("bettbox", neko, {}, ROOT, context) },
+    ];
+    const names = mergedNodeNames(members);
+    const label = name => prefix ? `[ ${prefix} ] - ${name}` : name;
+    assert.deepEqual(names, [
+      "🇭🇰香港02", label(real.name), label("🇭🇰Hong Kong 02 | 移联"), label(second.name),
+    ]);
+    const hk = byName(members[1].config, MAIN[0]);
+    assert.ok(includesNode(hk, label(real.name)));
+    assert.ok(includesNode(hk, label(second.name)));
+  }
+  assertRepeated("bettbox", apply("bettbox", neko, {}, ROOT, context));
+});
+
+test("bettbox: only explicit status labels are removed; standalone and dependency nodes survive", () => {
+  const protectedNames = [
+    "剩余流量：10 GB", "剩余流量：20 GB",
+    "套餐到期：2027-12-20", "距离下次重置剩余：18 天",
+  ];
+  const validNames = ["香港套餐优化", "HK 流量专线", "🇭🇰香港03", "套餐到期：2027-12-20 香港专线"];
+  const removable = ["[ neko ] - 剩余流量：50.5 GiB", "流量剩余: 5 GB / 100 GB", "到期时间: 2027/12/20"];
+  const input = {
+    proxies: [...protectedNames, ...validNames, ...removable].map((name, i) => node(name, { port: 3000 + i })),
+    "proxy-groups": [{ name: "airport transport", type: "select", proxies: [protectedNames[1]] }],
+    ntp: { "dialer-proxy": "airport transport" },
+    dns: { nameserver: ["https://example.test/dns-query#" + encodeURIComponent(protectedNames[2])] },
+    "proxy-providers": { airport: { type: "file", path: "./airport.yaml", override: { "dialer-proxy": protectedNames[3] } } },
+  };
+  input.proxies.find(proxy => proxy.name === validNames[2])["dialer-proxy"] = protectedNames[0];
+  const output = apply("bettbox", input, {}, ROOT, { isAggregation: true });
+  assert.deepEqual(output.proxies.map(proxy => proxy.name), [...protectedNames, ...validNames]);
+  assertGraph(output);
+  assertRepeated("bettbox", output);
+  const standalone = apply("bettbox", input, {}, ROOT, { isAggregation: false });
+  assert.deepEqual(standalone.proxies, input.proxies);
+  // Older Bettbox releases do not inject the script context.
+  assert.deepEqual(apply("bettbox", input).proxies, output.proxies);
 });
 
 test("bettbox: bundle-shaped names do not add a dialer from the prefix or lose explicit chains", () => {

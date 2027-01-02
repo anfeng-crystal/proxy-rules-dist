@@ -27,6 +27,12 @@
 
 核对依据：[v0.9.0 发布说明](https://github.com/chen08209/FlClash/releases/tag/v0.9.0)、[脚本执行入口](https://github.com/chen08209/FlClash/blob/03f955382409a4a7ac1f3f92e46d9fcc6d39f106/lib/providers/actions/setup.dart#L401-L469)、[普通订阅设置选择](https://github.com/chen08209/FlClash/blob/03f955382409a4a7ac1f3f92e46d9fcc6d39f106/lib/providers/state/profile.dart#L45-L90)、[最终配置合并](https://github.com/chen08209/FlClash/blob/03f955382409a4a7ac1f3f92e46d9fcc6d39f106/lib/common/task.dart#L214-L312)。
 
+### Bettbox 合并订阅（2027.01.02）
+
+合并前移除未被依赖引用、且名称完全符合流量余额、重置倒计时或套餐到期格式的状态节点。Bettbox 按连接配置去重时忽略名称，状态节点若复用真实线路配置，可能抢先占用其指纹。保留正常节点、真实重复节点的内核去重、显式链式代理及 DNS/NTP/代理集依赖；支持 `BettboxContext` 的版本在普通单订阅模式不移除状态节点，旧版本无上下文时仍执行窄范围清理。
+
+同步原 Bettbox 覆写链接后，重新生成合并配置即可，无需调整成员前缀。
+
 ### Clash Party 导入与启用
 
 1. 在 Clash Party 左侧打开「覆写」，将上表的 `clash-party.override.js` 地址粘贴到「输入覆写 URL」，点击「导入」。导入后应出现类型为 `JavaScript` 的 `clash-party.override.js`。
